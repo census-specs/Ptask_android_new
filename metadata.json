@@ -1,0 +1,6 @@
+{
+  "name": "Ptask",
+  "description": "Tâches, habitudes, objectifs et bilans au quotidien dans une app Material 3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

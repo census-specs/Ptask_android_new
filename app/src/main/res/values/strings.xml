@@ -1,0 +1,145 @@
+<resources>
+    <string name="app_name">Ptask</string>
+
+    <!-- Navigation -->
+    <string name="nav_tasks">Tâches</string>
+    <string name="nav_calendar">Agenda</string>
+    <string name="nav_habits">Habitudes</string>
+    <string name="nav_goals">Objectifs</string>
+    <string name="nav_stats">Bilan</string>
+
+    <!-- Primary actions -->
+    <string name="action_new_task">Nouvelle tâche</string>
+    <string name="action_new_habit">Nouvelle habitude</string>
+    <string name="action_new_goal">Nouvel objectif</string>
+    <string name="action_search">Rechercher</string>
+    <string name="action_assistant">Assistant IA</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="action_theme">Changer de thème</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_clear">Effacer</string>
+    <string name="action_skip">Passer</string>
+    <string name="action_next">Suivant</string>
+    <string name="action_start">Commencer</string>
+    <string name="action_continue_local">Continuer sans compte</string>
+    <string name="action_sign_in">Se connecter</string>
+    <string name="action_create_account">Créer un compte</string>
+    <string name="action_export">Exporter</string>
+    <string name="action_import">Importer</string>
+    <string name="action_clean_old">Nettoyer les tâches terminées (+30 j)</string>
+    <string name="action_reset_all">Effacer toutes les données</string>
+
+    <!-- FAB short labels -->
+    <string name="fab_task">Tâche</string>
+    <string name="fab_habit">Habitude</string>
+    <string name="fab_goal">Objectif</string>
+
+    <!-- Greetings & search -->
+    <string name="greeting_hello">Bonjour %1$s</string>
+    <string name="search_placeholder">Rechercher une tâche, note, groupe…</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders">Rappels Ptask</string>
+    <string name="notif_channel_reminders_desc">Rappels de tâches, d’habitudes, de séries et du rituel du dimanche</string>
+    <string name="notif_channel_focus">Minuteur de concentration</string>
+    <string name="notif_channel_focus_desc">Alerte à la fin d’une session de concentration ou d’une pause</string>
+    <string name="notif_focus_done_title">Session terminée</string>
+    <string name="notif_focus_done_body">Ta session de concentration est terminée.</string>
+
+    <!-- Home-screen widget -->
+    <string name="widget_name">Ptask · Aujourd’hui</string>
+    <string name="widget_description">Tes tâches essentielles du jour et ta progression en un coup d’œil.</string>
+    <string name="widget_today_title">Aujourd’hui</string>
+    <string name="widget_empty">Aucune tâche prévue aujourd’hui.</string>
+    <string name="widget_all_done">Bravo, tout est terminé !</string>
+    <string name="widget_overdue_badge">Retard</string>
+    <string name="widget_more_tasks">+%1$d autre(s) tâche(s)</string>
+
+    <!-- Onboarding -->
+    <string name="onb_slide_1_title">Organise ta journée</string>
+    <string name="onb_slide_1_desc">Tâches rapides, essentiels du jour, planning horaire et charge équilibrée pour avancer sans stress.</string>
+    <string name="onb_slide_2_title">Construis tes habitudes</string>
+    <string name="onb_slide_2_desc">Suis tes séries quotidiennes et mesure ta régularité semaine après semaine.</string>
+    <string name="onb_slide_3_title">Atteins tes objectifs</string>
+    <string name="onb_slide_3_desc">Relie tes tâches et tes routines à des objectifs concrets — seul ou à plusieurs.</string>
+    <string name="onb_slide_4_title">Des rituels qui guident</string>
+    <string name="onb_slide_4_desc">Ma journée le matin, le bilan le soir et le rituel du dimanche pour garder le cap.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_tab_appearance">Style</string>
+    <string name="settings_tab_rhythm">Rythme</string>
+    <string name="settings_tab_tools">Outils</string>
+    <string name="settings_tab_data">Données</string>
+    <string name="settings_section_account">Compte</string>
+    <string name="settings_section_appearance">Apparence</string>
+    <string name="settings_appearance_preview_title">Aperçu du thème</string>
+    <string name="settings_appearance_preview_sub">Les cartes, boutons et notifications adoptent ta couleur.</string>
+    <string name="settings_section_load">Charge &amp; horaires</string>
+    <string name="settings_section_reminders">Rappels &amp; alertes</string>
+    <string name="settings_section_ai">Assistant IA (optionnel)</string>
+    <string name="settings_section_groups">Organisation</string>
+    <string name="settings_section_widget">Sur l’écran d’accueil</string>
+    <string name="settings_widget_hint">Ajoute le widget « Ptask · Aujourd’hui » depuis ton lanceur pour garder tes tâches essentielles sous les yeux.</string>
+    <string name="settings_section_data">Données &amp; sauvegarde</string>
+    <string name="settings_section_info">Informations</string>
+    <string name="settings_profile_local">Profil local</string>
+    <string name="settings_profile_sync_hint">Se connecter pour synchroniser tes données et projets</string>
+    <string name="settings_profile_name_hint">Modifier le prénom affiché</string>
+    <string name="settings_dark_theme">Thème sombre</string>
+    <string name="settings_primary_color">Couleur principale</string>
+    <string name="settings_max_daily">Max tâches / jour</string>
+    <string name="settings_cap_daily">Capacité / jour</string>
+    <string name="settings_work_start">Début journée</string>
+    <string name="settings_work_end">Fin journée</string>
+    <string name="settings_notif_active">Rappels actifs</string>
+    <string name="settings_streak_alert">Alerte série en danger</string>
+    <string name="settings_sunday_alert">Rappel rituel du dimanche</string>
+    <string name="settings_ai_title">Configurer l’assistant Gemini</string>
+    <string name="settings_ai_configured">Clé configurée · %1$s</string>
+    <string name="settings_ai_hint">Ajoute ta clé API personnelle</string>
+    <string name="settings_groups_title">Gérer les groupes</string>
+    <string name="settings_last_backup">Dernière sauvegarde : %1$s</string>
+    <string name="settings_no_backup">Aucune sauvegarde exportée</string>
+    <string name="settings_news_title">Nouveautés v%1$s</string>
+    <string name="settings_news_subtitle">Voir les changements récents</string>
+    <string name="settings_about_title">À propos de Ptask</string>
+    <string name="settings_about_subtitle">Version %1$s</string>
+    <string name="settings_import_confirm_title">Importer cette sauvegarde ?</string>
+    <string name="settings_import_confirm_body">L’import va remplacer tes tâches, habitudes, objectifs et bilans locaux actuels. Pense à exporter d’abord si besoin.</string>
+    <string name="settings_notif_on">Notifications activées</string>
+    <string name="settings_notif_off">Notifications refusées</string>
+    <string name="settings_export_error">Erreur lors de l’export</string>
+    <string name="settings_reset_title">Effacer toutes les données ?</string>
+    <string name="settings_reset_body">Cette action est irréversible et supprimera toutes tes tâches, habitudes, objectifs et bilans locaux. Tape SUPPRIMER pour confirmer.</string>
+    <string name="settings_reset_confirm_word">SUPPRIMER</string>
+
+    <!-- AI setup -->
+    <string name="ai_setup_title">Configuration Gemini</string>
+    <string name="ai_setup_desc">Ta clé est enregistrée uniquement en local sur cet appareil, chiffrée par le système.</string>
+    <string name="ai_setup_key_label">Clé API Gemini</string>
+    <string name="ai_setup_model_label">Modèle</string>
+    <string name="ai_setup_remove_key">Supprimer la clé enregistrée</string>
+    <string name="ai_empty_title">Configure ta clé Gemini</string>
+    <string name="ai_empty_desc">L’assistant est optionnel. Ajoute ta propre clé API Gemini (stockée localement sur ton appareil) pour gérer tes tâches en langage naturel.</string>
+    <string name="ai_empty_cta">Configurer ma clé</string>
+    <string name="ai_composer_hint">Écris une demande…</string>
+    <string name="ai_example_prompt">Essaie : « Crée une tâche dentiste vendredi à 10h » ou « Note mon habitude lecture faite aujourd’hui ».</string>
+
+    <!-- Focus mode system controls -->
+    <string name="settings_section_focus">Mode Concentration</string>
+    <string name="settings_focus_keep_awake">Empêcher la mise en veille</string>
+    <string name="settings_focus_keep_awake_sub">Garde l’écran allumé pendant une session en cours</string>
+    <string name="settings_focus_auto_dnd">Activer Ne pas déranger</string>
+    <string name="settings_focus_auto_dnd_granted">Coupe les distractions automatiquement puis restaure ton mode</string>
+    <string name="settings_focus_auto_dnd_missing">Autorisation Android requise pour activer Ne pas déranger</string>
+    <string name="settings_focus_grant_dnd">Autoriser</string>
+    <string name="focus_keep_awake_chip">Écran actif</string>
+    <string name="focus_dnd_chip_on">Ne pas déranger</string>
+    <string name="focus_dnd_chip_allow">Activer NPD</string>
+    <string name="goal_share_project">Partager ce projet</string>
+    <string name="goal_start_focus">Lancer concentration</string>
+</resources>
