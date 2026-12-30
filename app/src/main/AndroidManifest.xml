@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <application
         android:name=".PtaskApp"
@@ -36,6 +37,15 @@
                     android:host="join" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".notifications.FullScreenReminderActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.Ptask" />
 
         <receiver
             android:name=".notifications.ReminderReceiver"

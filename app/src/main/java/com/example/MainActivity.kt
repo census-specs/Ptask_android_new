@@ -66,11 +66,25 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(targetRoute, state.loaded) {
                 val route = targetRoute ?: return@LaunchedEffect
                 if (state.loaded) {
-                    when (route) {
-                        "habits" -> vm.selectView(PtaskView.HABITS)
-                        "ritual" -> {
+                    when {
+                        route == "habits" -> vm.selectView(PtaskView.HABITS)
+                        route == "evening" -> {
+                            vm.selectView(PtaskView.STATS)
+                            vm.openEveningReview(force = true)
+                        }
+                        route == "ritual" -> {
                             vm.selectView(PtaskView.STATS)
                             vm.openSundayRitual()
+                        }
+                        route.startsWith("task_focus:") -> {
+                            val tid = route.removePrefix("task_focus:")
+                            vm.selectView(PtaskView.TASKS)
+                            if (tid.isNotBlank()) vm.startFocusForTask(tid)
+                        }
+                        route.startsWith("task_edit:") -> {
+                            val tid = route.removePrefix("task_edit:")
+                            vm.selectView(PtaskView.TASKS)
+                            if (tid.isNotBlank()) vm.openSheet(ActiveSheet.TaskEditor(taskId = tid))
                         }
                         else -> vm.selectView(PtaskView.TASKS)
                     }

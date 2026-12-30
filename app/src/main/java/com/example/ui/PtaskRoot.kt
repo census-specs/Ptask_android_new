@@ -39,6 +39,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.R
 import com.example.data.*
+import com.example.ui.components.ptaskActionTap
+import com.example.ui.components.ptaskNavTick
 import com.example.ui.overlays.*
 import com.example.ui.screens.*
 import com.example.ui.sheets.*
@@ -238,14 +240,14 @@ fun PtaskRoot(
                         )
                     }
                     if (state.view == PtaskView.TASKS) {
-                        IconButton(onClick = { vm.toggleSearch() }, modifier = Modifier.testTag("search_button")) {
+                        IconButton(onClick = { view.ptaskNavTick(); vm.toggleSearch() }, modifier = Modifier.testTag("search_button")) {
                             Icon(if (state.searchOpen) Icons.Rounded.SearchOff else Icons.Rounded.Search, contentDescription = stringResource(R.string.action_search))
                         }
                     }
-                    IconButton(onClick = { vm.openAi() }, modifier = Modifier.testTag("ai_button")) {
+                    IconButton(onClick = { view.ptaskActionTap(); vm.openAi() }, modifier = Modifier.testTag("ai_button")) {
                         Icon(Icons.Rounded.AutoAwesome, contentDescription = stringResource(R.string.action_assistant))
                     }
-                    IconButton(onClick = { vm.openSheet(ActiveSheet.Settings) }, modifier = Modifier.testTag("settings_button")) {
+                    IconButton(onClick = { view.ptaskActionTap(); vm.openSheet(ActiveSheet.Settings) }, modifier = Modifier.testTag("settings_button")) {
                         Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.action_settings))
                     }
                 }
@@ -282,7 +284,7 @@ fun PtaskRoot(
                         TaskFilter.entries.forEach { f ->
                             FilterChip(
                                 selected = state.filter == f,
-                                onClick = { vm.selectFilter(f) },
+                                onClick = { view.ptaskNavTick(); vm.selectFilter(f) },
                                 label = { Text(f.label) },
                                 modifier = Modifier.testTag("filter_${f.id}")
                             )
@@ -296,6 +298,7 @@ fun PtaskRoot(
             if (state.view != PtaskView.STATS) {
                 ExtendedFloatingActionButton(
                     onClick = {
+                        view.ptaskActionTap()
                         when (state.view) {
                             PtaskView.TASKS -> vm.openSheet(ActiveSheet.TaskEditor(presetDue = if (state.filter == TaskFilter.DAY) state.dayDs else state.todayKey))
                             PtaskView.CALENDAR -> vm.openSheet(ActiveSheet.TaskEditor(presetDue = state.calSel))
@@ -335,7 +338,7 @@ fun PtaskRoot(
                         val lbl = stringResource(d.labelRes)
                         NavigationRailItem(
                             selected = sel,
-                            onClick = { vm.selectView(d.view) },
+                            onClick = { view.ptaskNavTick(); vm.selectView(d.view) },
                             icon = { Icon(if (sel) d.selectedIcon else d.unselectedIcon, contentDescription = lbl) },
                             label = { Text(lbl, maxLines = 1) }
                         )
@@ -725,6 +728,7 @@ private fun PtaskFloatingBottomBar(
     onSelectView: (PtaskView) -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
+    val view = LocalView.current
     val isDark = LocalPtaskColors.current.isDark
     val dockColor = if (isDark) cs.surfaceContainerHigh.copy(alpha = 0.90f) else cs.surfaceContainerLowest.copy(alpha = 0.93f)
     val borderColor = cs.outlineVariant.copy(alpha = if (isDark) 0.36f else 0.56f)
@@ -776,7 +780,7 @@ private fun PtaskFloatingBottomBar(
                             .heightIn(min = 52.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(itemBg)
-                            .clickable { onSelectView(d.view) }
+                            .clickable { view.ptaskNavTick(); onSelectView(d.view) }
                             .testTag("nav_${d.view.id}"),
                         contentAlignment = Alignment.Center
                     ) {

@@ -171,7 +171,9 @@ class PtaskRepository(
             streakAlert = settings.streakAlert,
             streakTime = settings.streakTime,
             sundayAlert = settings.sundayAlert,
-            sundayTime = settings.sundayTime
+            sundayTime = settings.sundayTime,
+            eveningAlert = settings.eveningAlert,
+            eveningTime = settings.eveningTime
         )
         return Json { prettyPrint = true; encodeDefaults = true }.encodeToString(backup)
     }
@@ -204,7 +206,8 @@ class PtaskRepository(
             maxDaily = b.maxDaily.coerceIn(1, 20),
             capMin = b.capMin.coerceIn(60, 960),
             workStart = if (PtaskLogic.okTime(b.workStart)) b.workStart else "08:00",
-            workEnd = if (PtaskLogic.okTime(b.workEnd) && PtaskLogic.tmin(b.workEnd) > PtaskLogic.tmin(if (PtaskLogic.okTime(b.workStart)) b.workStart else "08:00")) b.workEnd else "18:00"
+            workEnd = if (PtaskLogic.okTime(b.workEnd) && PtaskLogic.tmin(b.workEnd) > PtaskLogic.tmin(if (PtaskLogic.okTime(b.workStart)) b.workStart else "08:00")) b.workEnd else "18:00",
+            eveningTime = if (PtaskLogic.okTime(b.eveningTime)) b.eveningTime else "19:30"
         )
     }.getOrNull()
 

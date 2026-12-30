@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +60,7 @@ fun TasksScreen(
     modifier: Modifier = Modifier
 ) {
     val cs = MaterialTheme.colorScheme
+    val view = LocalView.current
     val today = state.todayKey
     val groupsMap = remember(state.groups) { state.groups.associateBy { it.id } }
     val goalsMap = remember(state.goals) { state.goals.associateBy { it.id } }
@@ -111,13 +113,13 @@ fun TasksScreen(
                     tasks = state.tasks,
                     groups = state.groups,
                     settings = state.settings,
-                    onStepDay = onStepDay,
-                    onGoToday = onGoTodayTimeline,
-                    onPlanDay = onPlanDay,
-                    onOpenPlace = onOpenPlace,
+                    onStepDay = { view.ptaskNavTick(); onStepDay(it) },
+                    onGoToday = { view.ptaskNavTick(); onGoTodayTimeline() },
+                    onPlanDay = { view.ptaskActionTap(); onPlanDay() },
+                    onOpenPlace = { view.ptaskActionTap(); onOpenPlace(it) },
                     onToggleDone = onToggleTaskDone,
-                    onEditTask = { onOpenTaskEditor(it, null, null) },
-                    onCreateAtTime = { ds, time -> onOpenTaskEditor(null, ds, time) }
+                    onEditTask = { view.ptaskActionTap(); onOpenTaskEditor(it, null, null) },
+                    onCreateAtTime = { ds, time -> view.ptaskActionTap(); onOpenTaskEditor(null, ds, time) }
                 )
             }
 
@@ -186,7 +188,7 @@ fun TasksScreen(
                                     shape = RoundedCornerShape(14.dp),
                                     color = cs.primary,
                                     shadowElevation = 2.dp,
-                                    modifier = Modifier.clickable(onClick = onOpenMyDay).testTag("my_day_pill")
+                                    modifier = Modifier.clickable { view.ptaskActionTap(); onOpenMyDay() }.testTag("my_day_pill")
                                 ) {
                                     Row(
                                         modifier = Modifier.padding(horizontal = 13.dp, vertical = 7.dp),

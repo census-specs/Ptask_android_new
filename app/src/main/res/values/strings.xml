@@ -46,6 +46,8 @@
     <string name="notif_channel_reminders_desc">Rappels de tâches, d’habitudes, de séries et du rituel du dimanche</string>
     <string name="notif_channel_focus">Minuteur de concentration</string>
     <string name="notif_channel_focus_desc">Alerte à la fin d’une session de concentration ou d’une pause</string>
+    <string name="notif_channel_urgent">Rappels prioritaires &amp; rituels</string>
+    <string name="notif_channel_urgent_desc">Alertes plein écran pour les tâches haute priorité, le bilan du soir et le rituel du dimanche</string>
     <string name="notif_focus_done_title">Session terminée</string>
     <string name="notif_focus_done_body">Ta session de concentration est terminée.</string>
 
@@ -97,7 +99,12 @@
     <string name="settings_work_end">Fin journée</string>
     <string name="settings_notif_active">Rappels actifs</string>
     <string name="settings_streak_alert">Alerte série en danger</string>
+    <string name="settings_evening_alert">Rappel rituel du soir</string>
     <string name="settings_sunday_alert">Rappel rituel du dimanche</string>
+    <string name="settings_fullscreen_title">Alertes plein écran</string>
+    <string name="settings_fullscreen_granted">Actif pour tâches hautes, soir et dimanche</string>
+    <string name="settings_fullscreen_missing">Autorisation Android requise pour afficher les rappels en plein écran</string>
+    <string name="settings_fullscreen_grant">Autoriser plein écran</string>
     <string name="settings_ai_title">Configurer l’assistant Gemini</string>
     <string name="settings_ai_configured">Clé configurée · %1$s</string>
     <string name="settings_ai_hint">Ajoute ta clé API personnelle</string>
@@ -142,4 +149,17 @@
     <string name="focus_dnd_chip_allow">Activer NPD</string>
     <string name="goal_share_project">Partager ce projet</string>
     <string name="goal_start_focus">Lancer concentration</string>
+
+    <!-- Full-screen reminders -->
+    <string name="fullscreen_badge_high">Priorité haute</string>
+    <string name="fullscreen_badge_evening">Rituel du soir</string>
+    <string name="fullscreen_badge_sunday">Rituel du dimanche</string>
+    <string name="fullscreen_cta_task">Lancer le mode Focus</string>
+    <string name="fullscreen_cta_task_alt">Voir la tâche</string>
+    <string name="fullscreen_cta_evening">Ouvrir mon bilan du soir</string>
+    <string name="fullscreen_cta_sunday">Commencer le rituel</string>
+    <string name="fullscreen_snooze_15">Reporter 15 min</string>
+    <string name="fullscreen_snooze_30">Reporter 30 min</string>
+    <string name="fullscreen_dismiss">Plus tard</string>
+    <string name="fullscreen_snoozed_toast">Rappel reporté de %1$d min</string>
 </resources>

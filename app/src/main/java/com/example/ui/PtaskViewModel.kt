@@ -399,8 +399,8 @@ class PtaskViewModel(
     fun openMyDay() = _uiState.update { it.copy(showMyDay = true) }
     fun closeMyDay() = _uiState.update { it.copy(showMyDay = false) }
 
-    fun openEveningReview() {
-        if (!PtaskLogic.eveningOpen(_uiState.value.reviews)) {
+    fun openEveningReview(force: Boolean = false) {
+        if (!force && !PtaskLogic.eveningOpen(_uiState.value.reviews)) {
             openSheet(ActiveSheet.LockedMoment("evening"))
             return
         }
@@ -1475,6 +1475,8 @@ class PtaskViewModel(
                 streakTime = parsed.streakTime,
                 sundayAlert = parsed.sundayAlert,
                 sundayTime = parsed.sundayTime,
+                eveningAlert = parsed.eveningAlert,
+                eveningTime = parsed.eveningTime,
                 onboarded = true
             )
         }
@@ -1489,20 +1491,48 @@ class PtaskViewModel(
         val nowHhmm = PtaskLogic.nowHhmm()
         val nowM = PtaskLogic.nowMinutes()
         fun inWin(at: String) = PtaskLogic.okTime(at) && nowM >= PtaskLogic.tmin(at) && nowM - PtaskLogic.tmin(at) <= 120
+        val busyInFocus = s.focus != null && s.focus.running
+        var launchedFullScreen = false
 
         var taskChanged = false
         val newTasks = s.tasks.map { x ->
             if (x.remind != null && x.due == t && !x.done && x.notified != t && x.remind <= nowHhmm) {
                 taskChanged = true
-                showToast("Rappel : ${x.title}", SnackbarTone.REMINDER)
+                val isHigh = x.priority == 2
+                val nid = 10000 + (x.id.hashCode() and 0x3FFF)
+                val detail = listOfNotNull(
+                    x.time?.let { "Prévu à $it" },
+                    x.dur?.let { PtaskLogic.fmtDur(it) }
+                ).joinToString(" · ")
+                val notifTitle = if (isHigh) x.title else "À ne pas oublier"
+                val notifBody = when {
+                    isHigh && detail.isNotEmpty() -> detail
+                    isHigh -> "Tâche haute priorité à traiter maintenant."
+                    else -> x.title
+                }
+                showToast("Rappel : ${x.title}", if (isHigh) SnackbarTone.WARNING else SnackbarTone.REMINDER)
                 ReminderScheduler.showNotification(
-                    app,
-                    10000 + (x.id.hashCode() and 0x3FFF),
-                    ReminderScheduler.CHANNEL_REMINDERS,
-                    "À ne pas oublier",
-                    x.title,
-                    NotificationKind.TASK
+                    context = app,
+                    notifId = nid,
+                    channelId = if (isHigh) ReminderScheduler.CHANNEL_URGENT_REMINDERS else ReminderScheduler.CHANNEL_REMINDERS,
+                    title = notifTitle,
+                    body = notifBody,
+                    kind = if (isHigh) NotificationKind.TASK_HIGH else NotificationKind.TASK,
+                    detail = detail,
+                    taskId = x.id
                 )
+                if (isHigh && !busyInFocus && !launchedFullScreen) {
+                    launchedFullScreen = true
+                    ReminderScheduler.launchFullScreenNow(
+                        context = app,
+                        notifId = nid,
+                        kind = NotificationKind.TASK_HIGH,
+                        title = notifTitle,
+                        body = notifBody,
+                        detail = detail,
+                        taskId = x.id
+                    )
+                }
                 vibrate()
                 x.copy(notified = t)
             } else x
@@ -1536,7 +1566,7 @@ class PtaskViewModel(
                 showToast(msg, SnackbarTone.WARNING)
                 ReminderScheduler.showNotification(
                     app,
-                    90002,
+                    ReminderScheduler.REQ_STREAK,
                     ReminderScheduler.CHANNEL_REMINDERS,
                     "Protège tes séries",
                     msg,
@@ -1544,19 +1574,57 @@ class PtaskViewModel(
                 )
             }
         }
+        if (s.settings.eveningAlert && !PtaskLogic.reviewDone(s.reviews, t) && hn["evening"] != t && inWin(s.settings.eveningTime)) {
+            hn["evening"] = t
+            hnChanged = true
+            val title = "Rituel du soir"
+            val msg = "Prends 2 minutes pour clôturer ta journée en douceur et poser ton intention pour demain."
+            showToast("C'est l'heure du rituel du soir", SnackbarTone.REMINDER)
+            ReminderScheduler.showNotification(
+                context = app,
+                notifId = ReminderScheduler.REQ_EVENING,
+                channelId = ReminderScheduler.CHANNEL_URGENT_REMINDERS,
+                title = title,
+                body = msg,
+                kind = NotificationKind.EVENING
+            )
+            if (!busyInFocus && !launchedFullScreen) {
+                launchedFullScreen = true
+                ReminderScheduler.launchFullScreenNow(
+                    context = app,
+                    notifId = ReminderScheduler.REQ_EVENING,
+                    kind = NotificationKind.EVENING,
+                    title = title,
+                    body = msg
+                )
+            }
+            vibrate()
+        }
         if (PtaskLogic.ritualDue(s.reviews) && s.settings.sundayAlert && hn["sunday"] != t && inWin(s.settings.sundayTime)) {
             hn["sunday"] = t
             hnChanged = true
-            val msg = "C'est l'heure du rituel du dimanche"
-            showToast(msg, SnackbarTone.REMINDER)
+            val title = "Rituel du dimanche"
+            val msg = "Fais le point sur tes retards, équilibre ta semaine et choisis ton top 3 de lundi."
+            showToast("C'est l'heure du rituel du dimanche", SnackbarTone.REMINDER)
             ReminderScheduler.showNotification(
-                app,
-                90003,
-                ReminderScheduler.CHANNEL_REMINDERS,
-                "Rituel du dimanche",
-                msg,
-                NotificationKind.RITUAL
+                context = app,
+                notifId = ReminderScheduler.REQ_SUNDAY,
+                channelId = ReminderScheduler.CHANNEL_URGENT_REMINDERS,
+                title = title,
+                body = msg,
+                kind = NotificationKind.RITUAL
             )
+            if (!busyInFocus && !launchedFullScreen) {
+                launchedFullScreen = true
+                ReminderScheduler.launchFullScreenNow(
+                    context = app,
+                    notifId = ReminderScheduler.REQ_SUNDAY,
+                    kind = NotificationKind.RITUAL,
+                    title = title,
+                    body = msg
+                )
+            }
+            vibrate()
         }
         if (hnChanged) {
             _uiState.update { it.copy(habitNotified = hn) }

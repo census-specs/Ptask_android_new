@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -25,6 +26,8 @@ import com.example.data.*
 import com.example.ui.PtaskUiState
 import com.example.ui.components.LockedMomentCard
 import com.example.ui.components.SectionHeader
+import com.example.ui.components.ptaskActionTap
+import com.example.ui.components.ptaskNavTick
 import com.example.ui.theme.LocalPtaskColors
 import com.example.ui.theme.parseHexColor
 import kotlin.math.max
@@ -40,6 +43,7 @@ fun StatsScreen(
 ) {
     val cs = MaterialTheme.colorScheme
     val extra = LocalPtaskColors.current
+    val view = LocalView.current
     val today = state.todayKey
 
     val last7 = remember(today) { PtaskLogic.last7(today) }
@@ -72,12 +76,21 @@ fun StatsScreen(
         // 1. Bilan du jour
         SectionHeader(title = "Bilan du jour")
         if (!eveningUnlocked) {
-            LockedMomentCard(kind = "evening", onClick = onOpenEveningReview)
+            LockedMomentCard(kind = "evening", onClick = {
+                view.ptaskActionTap()
+                onOpenEveningReview()
+            })
         } else {
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = cs.primaryContainer.copy(alpha = 0.65f),
-                modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenEveningReview).testTag("evening_review_card")
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        view.ptaskActionTap()
+                        onOpenEveningReview()
+                    }
+                    .testTag("evening_review_card")
             ) {
                 Row(
                     modifier = Modifier.padding(18.dp),
@@ -150,7 +163,10 @@ fun StatsScreen(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable { onJumpToDay(ds) }
+                            .clickable {
+                                view.ptaskNavTick()
+                                onJumpToDay(ds)
+                            }
                             .padding(vertical = 4.dp)
                     ) {
                         Text(ld.count.toString(), style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), color = if (ld.state == LoadState.OVER) cs.error else cs.onSurfaceVariant)
@@ -217,12 +233,21 @@ fun StatsScreen(
         // 5. Préparer ma semaine (Rituel du dimanche)
         SectionHeader(title = "Préparer ma semaine")
         if (!ritualUnlocked) {
-            LockedMomentCard(kind = "ritual", onClick = onOpenSundayRitual)
+            LockedMomentCard(kind = "ritual", onClick = {
+                view.ptaskActionTap()
+                onOpenSundayRitual()
+            })
         } else {
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = cs.secondaryContainer,
-                modifier = Modifier.fillMaxWidth().clickable(onClick = onOpenSundayRitual).testTag("sunday_ritual_card")
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        view.ptaskActionTap()
+                        onOpenSundayRitual()
+                    }
+                    .testTag("sunday_ritual_card")
             ) {
                 Row(
                     modifier = Modifier.padding(18.dp),

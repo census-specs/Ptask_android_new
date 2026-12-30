@@ -198,6 +198,8 @@ data class PtaskSettings(
     val streakTime: String = "20:00",
     val sundayAlert: Boolean = true,
     val sundayTime: String = "18:00",
+    val eveningAlert: Boolean = true,
+    val eveningTime: String = "19:30",
     val aiKey: String = "",
     val aiModel: String = PtaskConstants.DEFAULT_AI_MODEL,
     val focusKeepAwake: Boolean = true,
@@ -221,7 +223,9 @@ data class PtaskBackup(
     val streakAlert: Boolean = true,
     val streakTime: String = "20:00",
     val sundayAlert: Boolean = true,
-    val sundayTime: String = "18:00"
+    val sundayTime: String = "18:00",
+    val eveningAlert: Boolean = true,
+    val eveningTime: String = "19:30"
 )
 
 data class DayLoad(

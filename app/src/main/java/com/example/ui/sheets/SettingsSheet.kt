@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -42,11 +43,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.R
 import com.example.data.*
 import com.example.notifications.FocusSystemController
+import com.example.notifications.ReminderScheduler
 import com.example.ui.ActiveSheet
 import com.example.ui.PtaskUiState
 import com.example.ui.SnackbarTone
 import com.example.ui.components.ColorSwatchRow
 import com.example.ui.components.TimePickerField
+import com.example.ui.components.ptaskNavTick
 import java.io.File
 
 private enum class SettingsTab(
@@ -72,16 +75,19 @@ fun SettingsSheetContent(
     onShowToast: (String, SnackbarTone) -> Unit
 ) {
     val context = LocalContext.current
+    val view = LocalView.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val cs = MaterialTheme.colorScheme
     val s = state.settings
     var selectedTab by rememberSaveable { mutableStateOf(SettingsTab.APPEARANCE) }
     var dndGranted by remember { mutableStateOf(FocusSystemController.hasDndPermission(context)) }
+    var fullScreenGranted by remember { mutableStateOf(ReminderScheduler.canUseFullScreenIntent(context)) }
 
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 dndGranted = FocusSystemController.hasDndPermission(context)
+                fullScreenGranted = ReminderScheduler.canUseFullScreenIntent(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -163,7 +169,10 @@ fun SettingsSheetContent(
                             .weight(1f)
                             .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable { selectedTab = tab }
+                            .clickable {
+                                view.ptaskNavTick()
+                                selectedTab = tab
+                            }
                             .testTag("settings_tab_${tab.id}")
                     ) {
                         Column(
@@ -357,6 +366,19 @@ fun SettingsSheetContent(
                                     }, modifier = Modifier.fillMaxWidth())
                                 }
                                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(stringResource(R.string.settings_evening_alert), style = MaterialTheme.typography.bodyMedium)
+                                    Switch(
+                                        checked = s.eveningAlert,
+                                        onCheckedChange = { v -> onUpdateSettings { it.copy(eveningAlert = v) } },
+                                        modifier = Modifier.testTag("settings_evening_alert_switch")
+                                    )
+                                }
+                                if (s.eveningAlert) {
+                                    TimePickerField(timeStr = s.eveningTime, label = "19:30", icon = Icons.Rounded.DarkMode, onTimePicked = { t ->
+                                        if (t != null) onUpdateSettings { it.copy(eveningTime = t) }
+                                    }, modifier = Modifier.fillMaxWidth())
+                                }
+                                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                                     Text(stringResource(R.string.settings_sunday_alert), style = MaterialTheme.typography.bodyMedium)
                                     Switch(checked = s.sundayAlert, onCheckedChange = { v -> onUpdateSettings { it.copy(sundayAlert = v) } })
                                 }
@@ -364,6 +386,38 @@ fun SettingsSheetContent(
                                     TimePickerField(timeStr = s.sundayTime, label = "18:00", icon = Icons.Rounded.AutoFixHigh, onTimePicked = { t ->
                                         if (t != null) onUpdateSettings { it.copy(sundayTime = t) }
                                     }, modifier = Modifier.fillMaxWidth())
+                                }
+                                HorizontalDivider(color = cs.outlineVariant.copy(alpha = 0.4f))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (fullScreenGranted) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationImportant,
+                                        contentDescription = null,
+                                        tint = if (fullScreenGranted) cs.primary else cs.error
+                                    )
+                                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(stringResource(R.string.settings_fullscreen_title), style = MaterialTheme.typography.bodyMedium)
+                                        Text(
+                                            text = if (fullScreenGranted) stringResource(R.string.settings_fullscreen_granted)
+                                            else stringResource(R.string.settings_fullscreen_missing),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = if (fullScreenGranted) cs.onSurfaceVariant else cs.error
+                                        )
+                                    }
+                                }
+                                if (!fullScreenGranted) {
+                                    OutlinedButton(
+                                        onClick = { ReminderScheduler.openFullScreenIntentSettings(context) },
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                    ) {
+                                        Icon(Icons.Rounded.Fullscreen, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(stringResource(R.string.settings_fullscreen_grant))
+                                    }
                                 }
                             }
                         }

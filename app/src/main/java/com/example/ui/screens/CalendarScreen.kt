@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -49,6 +50,7 @@ fun CalendarScreen(
     modifier: Modifier = Modifier
 ) {
     val cs = MaterialTheme.colorScheme
+    val view = LocalView.current
     val extra = LocalPtaskColors.current
     val today = state.todayKey
     val groupsMap = remember(state.groups) { state.groups.associateBy { it.id } }
@@ -85,14 +87,14 @@ fun CalendarScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    IconButton(onClick = onPrevMonth, modifier = Modifier.testTag("cal_prev")) {
+                    IconButton(onClick = { view.ptaskNavTick(); onPrevMonth() }, modifier = Modifier.testTag("cal_prev")) {
                         Icon(Icons.Rounded.ChevronLeft, contentDescription = "Mois précédent")
                     }
                     Text(
                         text = PtaskLogic.capFirst(PtaskLogic.fmtMonthYear(state.calYear, state.calMonth)),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                     )
-                    IconButton(onClick = onNextMonth, modifier = Modifier.testTag("cal_next")) {
+                    IconButton(onClick = { view.ptaskNavTick(); onNextMonth() }, modifier = Modifier.testTag("cal_next")) {
                         Icon(Icons.Rounded.ChevronRight, contentDescription = "Mois suivant")
                     }
                 }
@@ -154,7 +156,7 @@ fun CalendarScreen(
                                                 if (isToday && !isSel) Modifier.border(1.5.dp, cs.primary, RoundedCornerShape(14.dp))
                                                 else Modifier
                                             )
-                                            .clickable { onSelectDay(ds) },
+                                            .clickable { view.ptaskNavTick(); onSelectDay(ds) },
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Column(
